@@ -1,0 +1,20 @@
+{
+  "_leia_me": "Lista de pastas por TEMA usada pela IA. Edite à vontade: mude nomes, descrições (elas ajudam a IA a decidir), tire ou acrescente temas. Depois rode: python salvos.py classificar --refazer",
+  "temas": [
+    {"nome": "Programação", "descricao": "Código, ferramentas de desenvolvimento, linguagens, dicas técnicas, open source"},
+    {"nome": "IA e tecnologia", "descricao": "Inteligência artificial, modelos, gadgets, notícias de tecnologia e startups"},
+    {"nome": "Design", "descricao": "UI/UX, tipografia, cores, inspiração visual, ilustração, arquitetura"},
+    {"nome": "Negócios e carreira", "descricao": "Empreendedorismo, marketing, produtividade, trabalho, conselhos de carreira"},
+    {"nome": "Finanças", "descricao": "Investimentos, economia, dinheiro pessoal, cripto, mercado"},
+    {"nome": "Ciência", "descricao": "Pesquisa, física, biologia, espaço, saúde baseada em evidência"},
+    {"nome": "Saúde e fitness", "descricao": "Exercício, treino, alimentação saudável, sono, bem-estar, saúde mental"},
+    {"nome": "Receitas e comida", "descricao": "Receitas, restaurantes, culinária, bebidas"},
+    {"nome": "Humor e memes", "descricao": "Piadas, memes, conteúdo engraçado"},
+    {"nome": "Política e sociedade", "descricao": "Política, notícias, debates sociais, história"},
+    {"nome": "Cultura e entretenimento", "descricao": "Filmes, séries, música, livros, jogos, arte, esportes"},
+    {"nome": "Aprendizado", "descricao": "Tutoriais, cursos, listas de recursos, explicações, idiomas"},
+    {"nome": "Viagem e lugares", "descricao": "Destinos, dicas de viagem, fotos de lugares"},
+    {"nome": "Pessoal e reflexões", "descricao": "Pensamentos, filosofia, relacionamentos, histórias pessoais, motivação"},
+    {"nome": "Outros", "descricao": "Use apenas quando nenhum outro tema servir"}
+  ]
+}

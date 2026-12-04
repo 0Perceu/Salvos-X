@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salvos do X</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔖</text></svg>">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <aside id="lateral">
+    <h1>🔖 Salvos do X</h1>
+    <nav>
+      <button class="pasta ativa" data-especial=""><span>Todos</span><b id="n-todos"></b></button>
+      <button class="pasta" data-especial="sem_tema"><span>Sem tema</span><b id="n-sem_tema"></b></button>
+      <button class="pasta" data-especial="so_aqui" title="Tweets que foram apagados no X ou que você tirou dos Salvos. A cópia daqui continua."><span>Só existem aqui</span><b id="n-so_aqui"></b></button>
+      <button class="pasta" data-especial="com_nota"><span>Com nota sua</span><b id="n-com_nota"></b></button>
+      <h2>Tipos</h2>
+      <div id="lista-tipos"></div>
+      <h2>Temas <button id="novo-tema" title="Criar tema">+</button></h2>
+      <div id="lista-temas"></div>
+    </nav>
+    <p class="dica">Ctrl+clique combina pastas. Dois cliques num tema renomeia.</p>
+  </aside>
+
+  <main>
+    <section id="sinc">
+      <div id="sinc-texto">
+        <strong id="sinc-titulo">Sincronizar com o X</strong>
+        <span id="sinc-msg"></span>
+        <div id="sinc-barra" hidden><i></i></div>
+      </div>
+      <div id="sinc-botoes">
+        <button id="btn-sinc" class="primario">Sincronizar</button>
+        <button id="btn-parar" hidden>Parar</button>
+        <details id="mais-opcoes">
+          <summary title="Mais opções">⋯</summary>
+          <div class="menu">
+            <button id="btn-completo" title="Relê a lista inteira: atualiza curtidas e marca os que sumiram dos Salvos">Reler todos os salvos</button>
+            <button id="btn-token">Entrar com código (se o login falhar)</button>
+            <hr>
+            <a id="exp-csv" href="#">Exportar planilha (CSV)</a>
+            <a id="exp-md" href="#">Exportar Markdown (Obsidian)</a>
+            <a id="exp-json" href="#">Exportar JSON</a>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <header id="barra">
+      <button id="abrir-lateral" aria-label="Pastas">☰</button>
+      <input id="busca" type="search" placeholder="Buscar em texto, autor, links, títulos de artigos, notas…  ( / )" autocomplete="off">
+      <select id="autor"><option value="">Todos os autores</option></select>
+      <label>De <input id="de" type="date"></label>
+      <label>Até <input id="ate" type="date"></label>
+      <select id="ordem">
+        <option value="salvo">Salvos mais recentes</option>
+        <option value="salvo_antigo">Salvos mais antigos</option>
+        <option value="relevancia">Mais relevantes (na busca)</option>
+        <option value="recentes">Tweets mais novos</option>
+        <option value="antigos">Tweets mais antigos</option>
+        <option value="curtidas">Mais curtidos</option>
+        <option value="aleatorio">Aleatório</option>
+      </select>
+      <button id="btn-redescobrir" title="Salvos antigos sorteados e tweets deste dia em outros anos">✨ Redescobrir</button>
+    </header>
+
+    <section id="redescobrir" hidden>
+      <div class="titulo-secao"><strong>✨ Redescobrir</strong> <button id="fechar-redescobrir">fechar</button> <button id="sortear">sortear de novo</button></div>
+      <div id="neste-dia"></div>
+      <div id="sorteados" class="grade"></div>
+    </section>
+
+    <section id="boas-vindas" hidden>
+      <h2>Vamos trazer seus Salvos para cá</h2>
+      <ol>
+        <li>Clique em <b>Sincronizar</b> lá em cima.</li>
+        <li>Uma janela do Chrome abre sozinha. <b>Na primeira vez, entre na sua conta do X nela</b> (só uma vez; ela lembra).</li>
+        <li>Deixe a janela trabalhar. Ela lê todos os seus salvos, dos novos aos mais antigos, e guarda imagens e vídeos aqui no computador.</li>
+      </ol>
+      <p>Pode parar quando quiser: na próxima vez, ele continua de onde parou.</p>
+    </section>
+
+    <div id="filtros-ativos"></div>
+    <div id="resumo"></div>
+    <section id="grade" class="grade"></section>
+    <div id="fim"></div>
+  </main>
+
+  <template id="tpl-card">
+    <article class="card">
+      <div class="selo" hidden></div>
+      <header>
+        <img class="avatar" alt="" loading="lazy">
+        <div class="quem"><strong class="nome"></strong><span class="handle"></span></div>
+        <a class="abrir" target="_blank" rel="noopener" title="Abrir no X">↗</a>
+      </header>
+      <div class="texto"></div>
+      <div class="midias"></div>
+      <a class="link-card" target="_blank" rel="noopener" hidden></a>
+      <div class="citado"></div>
+      <footer>
+        <time></time>
+        <span class="numeros"></span>
+        <button class="btn-nota" title="Escrever uma nota sua (entra na busca)">✎ nota</button>
+      </footer>
+      <div class="nota" hidden></div>
+      <div class="chips"></div>
+    </article>
+  </template>
+
+  <dialog id="dlg-token">
+    <form method="dialog">
+      <h3>Entrar com código</h3>
+      <p>Use isto só se o login na janela do coletor não funcionar.</p>
+      <ol>
+        <li>No seu Chrome normal, abra <b>x.com</b> (já logado).</li>
+        <li>Aperte <b>F12</b>, vá na aba <b>Application</b> (ou <b>Aplicativo</b>) › <b>Cookies</b> › <b>https://x.com</b>.</li>
+        <li>Copie o <b>Value</b> da linha <b>auth_token</b> e cole aqui:</li>
+      </ol>
+      <input id="token" placeholder="ex.: 3f9a1c…" autocomplete="off">
+      <p class="pequeno">Esse código é a sua sessão do X. Ele fica só neste computador (no arquivo dados/salvos.db). Não mostre a ninguém.</p>
+      <menu><button value="cancelar">Cancelar</button> <button id="salvar-token" value="ok" class="primario">Salvar</button></menu>
+    </form>
+  </dialog>
+
+  <div id="menu-temas" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

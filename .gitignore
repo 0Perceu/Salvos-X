@@ -1,0 +1,6 @@
+dados/
+.venv/
+__pycache__/
+
+# dados pessoais (salvos coletados)
+importar-antigos/
