@@ -43,6 +43,10 @@ main { flex: 1; min-width: 0; padding: 0 20px 40px; }
 .abrir { color: var(--suave); text-decoration: none; font-size: 18px; }
 .texto { margin: 8px 0; white-space: pre-wrap; word-wrap: break-word; }
 .texto a { color: var(--azul); text-decoration: none; }
+.texto.curto { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; line-clamp: 6; overflow: hidden; }
+.citado .texto.curto { -webkit-line-clamp: 4; line-clamp: 4; }
+.mostrar-mais { border: 0; background: none; padding: 0; margin: -4px 0 8px; color: var(--azul); font: inherit; font-size: 14px; cursor: pointer; }
+.mostrar-mais:hover { text-decoration: underline; }
 .texto mark { background: #ffd40066; color: inherit; border-radius: 2px; }
 .midias { display: grid; gap: 4px; border-radius: 10px; overflow: hidden; }
 .midias.n2, .midias.n3, .midias.n4 { grid-template-columns: 1fr 1fr; }

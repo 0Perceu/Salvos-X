@@ -177,6 +177,31 @@ function blocoMidias(midias) {
   return div;
 }
 
+// Texto longo fica cortado em poucas linhas, com botão "Mostrar mais".
+const observadorTexto = new ResizeObserver((entradas) => {
+  for (const { target: div } of entradas) {
+    const btn = div.nextElementSibling;
+    if (!btn || !btn.classList.contains('mostrar-mais') || !div.classList.contains('curto')) continue;
+    btn.hidden = div.scrollHeight <= div.clientHeight + 2;
+  }
+});
+function encurtar(div) {
+  div.classList.add('curto');
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'mostrar-mais';
+  btn.textContent = 'Mostrar mais';
+  btn.hidden = true;
+  btn.onclick = (e) => {
+    e.stopPropagation();
+    const aberto = div.classList.toggle('curto') === false;
+    btn.textContent = aberto ? 'Mostrar menos' : 'Mostrar mais';
+    if (!aberto && div.getBoundingClientRect().top < 0) div.closest('.card').scrollIntoView({ block: 'nearest' });
+  };
+  div.after(btn);
+  observadorTexto.observe(div);
+}
+
 function card(t) {
   const el = $('#tpl-card').content.firstElementChild.cloneNode(true);
   $('.avatar', el).src = t.autor_avatar || '';
@@ -187,6 +212,7 @@ function card(t) {
   h.onclick = () => { estado.autor = t.autor_handle; $('#autor').value = t.autor_handle; carregarTweets(true); };
   $('.abrir', el).href = t.url;
   $('.texto', el).innerHTML = formatarTexto(t.texto);
+  encurtar($('.texto', el));
   if (t.midias.length) $('.midias', el).replaceWith(blocoMidias(t.midias));
   if (t.citado) {
     const c = $('.citado', el);
@@ -194,6 +220,7 @@ function card(t) {
     $('strong', c).textContent = t.citado.autor_nome || '';
     $('.handle', c).textContent = '@' + (t.citado.autor_handle || '');
     $('.texto', c).innerHTML = formatarTexto(t.citado.texto || '');
+    encurtar($('.texto', c));
     if (t.citado.midias && t.citado.midias.length) c.appendChild(blocoMidias(t.citado.midias));
     c.onclick = (e) => { if (e.target.tagName !== 'A' && e.target.tagName !== 'IMG' && t.citado.url) window.open(t.citado.url, '_blank'); };
   }
